@@ -4,6 +4,8 @@
 
 The site links to public research platforms, books, experiments and tools. GitHub Pages serves `/docs` on `main`. Open [docs/index.html](docs/index.html) directly to preview it. No build or external scripts are required.
 
+Trureturing Live displays the published `observed_activities` counters for research, verification and books from its [public snapshot](https://raw.githubusercontent.com/the-omega-institute/trureturing-live/live-data/live.json). The time is local to the viewer. The link works without data. Incomplete counters, errors and snapshots ten minutes old or older are omitted. The three experiments load when the visitor selects Explore or searches for a matching entry.
+
 ## Updating links
 
 Edit the corresponding section in `docs/index.html`. Each entry has one destination, Chinese copy, English text in `data-en` and optional search terms in `data-keywords`. Use `data-en-href` when the English site has a separate address. Check the destination in both languages and test the category and search before publishing.
