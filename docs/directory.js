@@ -20,7 +20,8 @@ const empty = document.querySelector("#empty");
 const statusLine = document.querySelector('[role="status"]');
 const entries = [...document.querySelectorAll(".entry")].map(link => {
   const section = link.closest("section");
-  const words = [link.textContent, link.href, link.dataset.keywords, section.querySelector("h2").textContent,
+  const destination = link.matches("a") ? link : link.querySelector("a");
+  const words = [link.textContent, destination.href, link.dataset.keywords, section.querySelector("h2").textContent,
     section.querySelector("h2").dataset.en, ...[...link.querySelectorAll("[data-en]")].map(el => el.dataset.en)];
   return { link, section, text: words.join(" ").toLowerCase() };
 });
