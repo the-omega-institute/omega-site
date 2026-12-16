@@ -1,2 +1,17 @@
-# omega-site
-Omega | Open mathematics, formal proofs and research tools
+# Omega
+
+[Open the directory](https://the-omega-institute.github.io/omega-site/)
+
+The site links to public research platforms, books, experiments and tools. GitHub Pages serves `/docs` on `main`. Open [docs/index.html](docs/index.html) directly to preview it. No build or external scripts are required.
+
+## Updating links
+
+Edit the corresponding section in `docs/index.html`. Each entry has one destination, Chinese copy, English text in `data-en` and optional search terms in `data-keywords`. Use `data-en-href` when the English site has a separate address. Check the destination in both languages and test the category and search before publishing.
+
+Use `?lang=zh` or `?lang=en` to select a language. The switch remembers your choice. With JavaScript disabled all links remain available in Chinese.
+
+## Sources
+
+The page adapts the homepage and stylesheet layer of [Chrono Pages](https://github.com/ChronoAIProject/chrono-pages-template/tree/5a9c6e6d2c42a599002ada94270b0167c7f77399/pages/chrono). The layout, theme and local fonts come from that revision. The book reader and library imports are omitted. See [Apache 2.0](docs/LICENSE) and the [font licenses](docs/styles/fonts/).
+
+[Lucide icons](https://github.com/lucide-icons/lucide/tree/0.468.0) retain their [license](docs/icons/LICENSE). The [Trureturing](https://www.trureturing.org/assets/brand-mark.svg), [Mathesis](https://mathesis-omega-research.apps.chrono-ai.fun/favicon.svg) and [Lean4Human](https://lean4human.org/favicon.svg) marks identify their respective projects.
