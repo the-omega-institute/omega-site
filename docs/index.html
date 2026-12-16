@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="./styles/home.css">
   <link rel="stylesheet" href="./site-theme.css">
   <script src="./directory.js" defer></script>
-  <script src="./experiments.js" defer></script>
+  <script src="./observatory.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-en="Skip to directory">跳到导航</a>
@@ -37,9 +37,9 @@
     <div class="categories" role="group" aria-label="分类" hidden>
       <button type="button" data-group="all" aria-pressed="true" data-en="All">全部</button>
       <button type="button" data-group="platforms" aria-pressed="false" data-en="Platforms">研究平台</button>
-      <button type="button" data-group="explore" aria-pressed="false" data-en="Explore">互动探索</button>
       <button type="button" data-group="reading" aria-pressed="false" data-en="Books & papers">书籍与文献</button>
       <button type="button" data-group="contribute" aria-pressed="false" data-en="Contribute">参与贡献</button>
+      <button type="button" data-group="explore" aria-pressed="false" data-en="Explore">互动探索</button>
       <button type="button" data-group="tools" aria-pressed="false" data-en="Developer tools">开发工具</button>
     </div>
     <div role="status" class="visually-hidden"></div>
@@ -49,6 +49,21 @@
     </div>
     <section id="platforms" aria-labelledby="heading-platforms">
       <h2 id="heading-platforms" data-en="Platforms">研究平台</h2>
+      <a class="entry observatory" href="https://live.trureturing.org/?lang=zh" data-en-href="https://live.trureturing.org/?lang=en" data-keywords="直播 实时 进展 观测台 3D 研究 形式验证 书稿 collaboration live">
+        <span class="live-intro">
+          <strong><img src="icons/activity.svg" width="21" height="21" alt="">Trureturing Live</strong>
+          <span data-en="Follow research from discussion to Lean verification and publication">追踪数学问题从讨论、Lean 验证到出版的进展</span>
+        </span>
+        <span id="observation" hidden>
+          <span class="observation-time"><span data-en="Observed activity">观测记录</span> · <time></time></span>
+          <span class="activity-counts">
+            <span><span data-en="Research">数学研究</span> <b></b></span>
+            <span><span data-en="Verification">形式验证</span> <b></b></span>
+            <span><span data-en="Books">书稿</span> <b></b></span>
+          </span>
+        </span>
+        <span class="visit"><span data-en="Open observatory">进入观测台</span><img src="icons/arrow-up-right.svg" width="17" height="17" alt=""></span>
+      </a>
       <div class="directory">
         <a class="entry platform torus" href="https://www.trureturing.org/" data-keywords="Lean 数学研究 形式化 math atlas">
           <img class="art" src="images/torus.png" alt="" width="160" height="140">
@@ -74,73 +89,6 @@
           <span class="copy">
             <strong>Lean4Human</strong>
             <span data-en="Choose an open problem and prove or refute it in Lean.">挑选开放问题，用 Lean 提交证明或反例。</span>
-          </span>
-          <img src="icons/arrow-up-right.svg" class="arrow" width="17" height="17" alt="">
-        </a>
-      </div>
-    </section>
-    <section id="explore" aria-labelledby="heading-explore">
-      <h2 id="heading-explore" data-en="Explore">互动探索</h2>
-      <div class="gallery">
-        <article class="entry lab" data-keywords="Trureturing 可视化 实验 visualizations 光 波动 物理 physics waves">
-          <a href="https://www.trureturing.org/visualize/viz/chrono-slit/">
-            <canvas id="slit" width="864" height="360" hidden></canvas>
-            <strong data-en="Double-slit interference">双缝干涉</strong>
-            <img src="icons/arrow-up-right.svg" class="arrow" alt="" width="17" height="17">
-          </a>
-          <div class="parameter" hidden>
-            <label for="slit-value" data-en="Separation">缝距</label>
-            <input id="slit-value" type="range" min="2" max="7" step="0.1" value="4.2">
-            <output for="slit-value"></output>
-          </div>
-        </article>
-        <article class="entry lab" data-keywords="Trureturing 可视化 实验 visualizations 二维谐振子 频率 振动 oscillator hermite">
-          <a href="https://www.trureturing.org/visualize/viz/hermite-ladder/">
-            <canvas id="orbit" width="864" height="360" hidden></canvas>
-            <strong data-en="Lissajous curves">李萨如曲线</strong>
-            <img src="icons/arrow-up-right.svg" class="arrow" alt="" width="17" height="17">
-          </a>
-          <div class="parameter" hidden>
-            <label for="orbit-value" data-en="Frequency ratio">频率比</label>
-            <input id="orbit-value" type="range" min="1" max="17" step="1" value="11">
-            <output for="orbit-value"></output>
-          </div>
-        </article>
-        <article class="entry lab" data-keywords="Trureturing 可视化 实验 visualizations 复平面 双纽线 polynomial lemniscate">
-          <a href="https://www.trureturing.org/visualize/viz/lemniscate-area/">
-            <canvas id="roots" width="864" height="360" hidden></canvas>
-            <strong data-en="Polynomial contours">多项式等值线</strong>
-            <img src="icons/arrow-up-right.svg" class="arrow" alt="" width="17" height="17">
-          </a>
-          <div class="parameter" hidden>
-            <label for="roots-value" data-en="Inner roots">内根位置</label>
-            <input id="roots-value" type="range" min="0.1" max="0.9" step="0.01" value="0.45">
-            <output for="roots-value"></output>
-          </div>
-        </article>
-      </div>
-      <div class="directory">
-        <a class="entry" href="https://live.trureturing.org/" data-keywords="直播 实时 进展 观测台 3D">
-          <span class="symbol"><img src="icons/activity.svg" width="20" height="20" alt=""></span>
-          <span class="copy">
-            <strong>Trureturing Live</strong>
-            <span data-en="Track research questions and results live">实时跟踪研究问题、任务与成果</span>
-          </span>
-          <img src="icons/arrow-up-right.svg" class="arrow" width="17" height="17" alt="">
-        </a>
-        <a class="entry" href="https://www.trureturing.org/visualize/" data-keywords="trureturing visualize 实验">
-          <span class="symbol"><img src="icons/orbit.svg" width="20" height="20" alt=""></span>
-          <span class="copy">
-            <strong data-en="Visualizations">交互可视化</strong>
-            <span data-en="Vary parameters to explore mathematical models">调节参数，观察数学结构的变化</span>
-          </span>
-          <img src="icons/arrow-up-right.svg" class="arrow" width="17" height="17" alt="">
-        </a>
-        <a class="entry" href="https://the-omega-institute.github.io/automath/" data-keywords="案例 人工智能 Lean">
-          <span class="symbol"><img src="icons/flask-conical.svg" width="20" height="20" alt=""></span>
-          <span class="copy">
-            <strong>AutoMath</strong>
-            <span data-en="Follow AI agents from an equation to theorems">了解 AI 如何从一个方程出发探索定理</span>
           </span>
           <img src="icons/arrow-up-right.svg" class="arrow" width="17" height="17" alt="">
         </a>
@@ -223,6 +171,65 @@
           <span class="copy">
             <strong data-en="Trureturing guide">Trureturing 贡献指南</strong>
             <span data-en="Learn how to propose questions and results">了解如何提出问题或贡献数学结果</span>
+          </span>
+          <img src="icons/arrow-up-right.svg" class="arrow" width="17" height="17" alt="">
+        </a>
+      </div>
+    </section>
+    <section id="explore" aria-labelledby="heading-explore">
+      <h2 id="heading-explore" data-en="Explore">互动探索</h2>
+      <div class="gallery">
+        <article class="entry lab" data-keywords="Trureturing 可视化 实验 visualizations 光 波动 物理 physics waves">
+          <a href="https://www.trureturing.org/visualize/viz/chrono-slit/">
+            <canvas id="slit" width="864" height="360" hidden></canvas>
+            <strong data-en="Double-slit interference">双缝干涉</strong>
+            <img src="icons/arrow-up-right.svg" class="arrow" alt="" width="17" height="17">
+          </a>
+          <div class="parameter" hidden>
+            <label for="slit-value" data-en="Separation">缝距</label>
+            <input id="slit-value" type="range" min="2" max="7" step="0.1" value="4.2">
+            <output for="slit-value"></output>
+          </div>
+        </article>
+        <article class="entry lab" data-keywords="Trureturing 可视化 实验 visualizations 二维谐振子 频率 振动 oscillator hermite">
+          <a href="https://www.trureturing.org/visualize/viz/hermite-ladder/">
+            <canvas id="orbit" width="864" height="360" hidden></canvas>
+            <strong data-en="Lissajous curves">李萨如曲线</strong>
+            <img src="icons/arrow-up-right.svg" class="arrow" alt="" width="17" height="17">
+          </a>
+          <div class="parameter" hidden>
+            <label for="orbit-value" data-en="Frequency ratio">频率比</label>
+            <input id="orbit-value" type="range" min="1" max="17" step="1" value="11">
+            <output for="orbit-value"></output>
+          </div>
+        </article>
+        <article class="entry lab" data-keywords="Trureturing 可视化 实验 visualizations 复平面 双纽线 polynomial lemniscate">
+          <a href="https://www.trureturing.org/visualize/viz/lemniscate-area/">
+            <canvas id="roots" width="864" height="360" hidden></canvas>
+            <strong data-en="Polynomial contours">多项式等值线</strong>
+            <img src="icons/arrow-up-right.svg" class="arrow" alt="" width="17" height="17">
+          </a>
+          <div class="parameter" hidden>
+            <label for="roots-value" data-en="Inner roots">内根位置</label>
+            <input id="roots-value" type="range" min="0.1" max="0.9" step="0.01" value="0.45">
+            <output for="roots-value"></output>
+          </div>
+        </article>
+      </div>
+      <div class="directory">
+        <a class="entry" href="https://www.trureturing.org/visualize/" data-keywords="trureturing visualize 实验">
+          <span class="symbol"><img src="icons/orbit.svg" width="20" height="20" alt=""></span>
+          <span class="copy">
+            <strong data-en="Visualizations">交互可视化</strong>
+            <span data-en="Vary parameters to explore mathematical models">调节参数，观察数学结构的变化</span>
+          </span>
+          <img src="icons/arrow-up-right.svg" class="arrow" width="17" height="17" alt="">
+        </a>
+        <a class="entry" href="https://the-omega-institute.github.io/automath/" data-keywords="案例 人工智能 Lean">
+          <span class="symbol"><img src="icons/flask-conical.svg" width="20" height="20" alt=""></span>
+          <span class="copy">
+            <strong>AutoMath</strong>
+            <span data-en="Follow AI agents from an equation to theorems">了解 AI 如何从一个方程出发探索定理</span>
           </span>
           <img src="icons/arrow-up-right.svg" class="arrow" width="17" height="17" alt="">
         </a>

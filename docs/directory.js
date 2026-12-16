@@ -40,6 +40,7 @@ if (english) {
 let group = current.searchParams.get("group");
 if (!tabs.some(tab => tab.dataset.group === group)) group = "all";
 query.value = current.searchParams.get("q") || "";
+let loadedExperiments = false;
 
 function filter() {
   const terms = query.value.toLowerCase().trim().split(/\s+/);
@@ -49,6 +50,15 @@ function filter() {
     if (!link.hidden) count++;
   }
   for (const section of sections) section.hidden = !section.querySelector(".entry:not([hidden])");
+  const preview = group === "explore" || query.value.trim() !== "";
+  const gallery = document.querySelector(".gallery");
+  gallery.classList.toggle("expanded", preview);
+  if (preview && !loadedExperiments && gallery.querySelector(".lab:not([hidden])")) {
+    const script = document.createElement("script");
+    script.src = "./experiments.js";
+    document.head.append(script);
+    loadedExperiments = true;
+  }
   for (const tab of tabs) tab.setAttribute("aria-pressed", tab.dataset.group === group);
   clear.hidden = !query.value;
   empty.hidden = count > 0;
