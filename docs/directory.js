@@ -37,10 +37,17 @@ if (english) {
   clear.setAttribute("aria-label", "Clear search");
   categories.setAttribute("aria-label", "Category");
 }
-let group = current.searchParams.get("group");
-if (!tabs.some(tab => tab.dataset.group === group)) group = "all";
-query.value = current.searchParams.get("q") || "";
+let group;
 let loadedExperiments = false;
+
+function readFilters() {
+  const url = new URL(location.href);
+  group = url.searchParams.get("group");
+  if (!tabs.some(tab => tab.dataset.group === group)) group = "all";
+  const fragment = new URLSearchParams(url.hash.slice(1));
+  query.value = fragment.get("q") ?? url.searchParams.get("q") ?? "";
+  filter();
+}
 
 function filter() {
   const terms = query.value.toLowerCase().trim().split(/\s+/);
@@ -64,12 +71,16 @@ function filter() {
   empty.hidden = count > 0;
   statusLine.textContent = english ? count + (count === 1 ? " result" : " results") : "找到 " + count + " 个入口";
 
-  const next = new URL(current);
-  next.searchParams.set("lang", english ? "zh" : "en");
-  if (query.value) next.searchParams.set("q", query.value);
-  else next.searchParams.delete("q");
+  const next = new URL(location.href);
+  next.searchParams.delete("q");
+  if (query.value) next.hash = new URLSearchParams({ q: query.value });
+  else if (next.hash.startsWith("#q=")) next.hash = "";
   if (group !== "all") next.searchParams.set("group", group);
   else next.searchParams.delete("group");
+  if (location.protocol !== "file:" && location.href !== next.href) {
+    history.replaceState(null, "", next);
+  }
+  next.searchParams.set("lang", english ? "zh" : "en");
   language.href = next.href;
 }
 
@@ -90,6 +101,9 @@ empty.querySelector("button").addEventListener("click", () => {
   group = "all";
   resetSearch();
 });
-window.addEventListener("pageshow", filter);
-filter();
+window.addEventListener("pageshow", event => {
+  if (event.persisted) readFilters();
+});
+window.addEventListener("hashchange", readFilters);
+readFilters();
 language.hidden = search.hidden = categories.hidden = false;

@@ -8,7 +8,7 @@ Trureturing Live displays the published `observed_activities` counters for resea
 
 ## Updating links
 
-Edit the corresponding section in `docs/index.html`. Each entry has one destination, Chinese copy, English text in `data-en` and optional search terms in `data-keywords`. Use `data-en-href` when the English site has a separate address. Check the destination in both languages and test the category and search before publishing.
+Edit the corresponding section in `docs/index.html`. Each entry has Chinese copy, English text in `data-en` and optional search terms in `data-keywords`. Each platform has a home link and two direct links in `.shortcuts`. Use `data-en-href` when the English site has a separate address. Check the destination in both languages and test the category and search before publishing.
 
 Use `?lang=zh` or `?lang=en` to select a language. The switch remembers your choice. With JavaScript disabled all links remain available in Chinese.
 
