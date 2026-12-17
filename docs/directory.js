@@ -1,37 +1,21 @@
-const current = new URL(location.href);
-const validLanguage = lang => lang === "zh" || lang === "en";
-let lang = current.searchParams.get("lang");
-try {
-  if (validLanguage(lang)) localStorage.setItem("omega-lang", lang);
-  else lang = localStorage.getItem("omega-lang");
-} catch {
-  // Storage can be disabled in private browsing.
-}
-if (!validLanguage(lang)) lang = navigator.language.startsWith("zh") ? "zh" : "en";
-const english = lang === "en";
-const language = document.querySelector("#language");
 const search = document.querySelector("search");
 const query = document.querySelector("#query");
 const clear = document.querySelector("#clear");
 const categories = document.querySelector(".categories");
 const tabs = [...categories.querySelectorAll("button")];
-const sections = [...document.querySelectorAll("main section")];
+const sections = [...document.querySelectorAll("#directory section")];
 const empty = document.querySelector("#empty");
 const statusLine = document.querySelector('[role="status"]');
 const entries = [...document.querySelectorAll(".entry")].map(link => {
   const section = link.closest("section");
   const destination = link.matches("a") ? link : link.querySelector("a");
   const words = [link.textContent, destination.href, link.dataset.keywords, section.querySelector("h2").textContent,
-    section.querySelector("h2").dataset.en, ...[...link.querySelectorAll("[data-en]")].map(el => el.dataset.en)];
+    section.querySelector("h2").dataset[english ? "zh" : "en"],
+    ...[...link.querySelectorAll("[data-en]")].map(el => el.dataset[english ? "zh" : "en"])];
   return { link, section, text: words.join(" ").toLowerCase() };
 });
 
 if (english) {
-  document.documentElement.lang = "en";
-  document.querySelectorAll("[data-en]").forEach(el => el.textContent = el.dataset.en);
-  document.querySelectorAll("[data-en-href]").forEach(link => link.href = link.dataset.enHref);
-  language.lang = "zh";
-  language.querySelector("span").textContent = "中文";
   query.placeholder = "Search sites, tools or topics";
   query.setAttribute("aria-label", query.placeholder);
   clear.setAttribute("aria-label", "Clear search");
@@ -114,4 +98,4 @@ window.addEventListener("pageshow", event => {
 });
 window.addEventListener("hashchange", readFilters);
 readFilters();
-language.hidden = search.hidden = categories.hidden = false;
+search.hidden = categories.hidden = false;
