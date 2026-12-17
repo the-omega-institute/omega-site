@@ -10,8 +10,15 @@
   let loading = false;
   let visible = false;
 
+  function expire() {
+    updated = 0;
+    clock.removeAttribute("datetime");
+    clock.textContent = "";
+    counters.forEach(el => el.textContent = "–");
+  }
+
   async function refresh() {
-    if (Date.now() - updated >= maxAge) observation.hidden = true;
+    if (updated && Date.now() - updated >= maxAge) expire();
     if (loading || !visible || document.hidden ||
         navigator.connection?.saveData || Date.now() - updated < 300000) return;
     loading = true;
@@ -35,7 +42,6 @@
       clock.textContent = new Date(updated).toLocaleTimeString(lang,
         { hour: "2-digit", minute: "2-digit", hour12: false });
       counters.forEach((el, i) => el.textContent = counts[i].toLocaleString(lang));
-      observation.hidden = false;
     } catch {
       // The observatory link remains usable if the optional snapshot is unavailable.
     } finally {

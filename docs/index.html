@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-en="Omega · Site directory">Omega · 站点导航</title>
+  <title data-en="Omega · Open mathematics">Omega · 开放数学研究</title>
   <meta name="description" content="Omega 数学研究、在线书库和形式化证明项目导航。Explore Omega’s mathematics platforms, books and proof tools.">
   <link rel="icon" href="./images/omega.svg">
   <link rel="stylesheet" href="./styles/home.css">
@@ -27,7 +27,7 @@
   </header>
   <main id="main" tabindex="-1" class="wrap">
     <div class="toolbar">
-      <h1 data-en="Site directory">站点导航</h1>
+      <h1 data-en="Open mathematics">开放数学研究</h1>
       <search hidden>
         <img src="icons/search.svg" width="18" height="18" alt="">
         <input type="search" id="query" placeholder="搜索站点、工具或主题" aria-label="搜索站点、工具或主题" autocomplete="off" spellcheck="false">
@@ -52,46 +52,58 @@
       <a class="entry observatory" href="https://live.trureturing.org/?lang=zh" data-en-href="https://live.trureturing.org/?lang=en" data-keywords="直播 实时 进展 观测台 3D 研究 形式验证 书稿 collaboration live">
         <span class="live-intro">
           <strong><img src="icons/activity.svg" width="21" height="21" alt="">Trureturing Live</strong>
-          <span data-en="Follow research from discussion to Lean verification and publication">追踪数学问题从讨论、Lean 验证到出版的进展</span>
+          <span data-en="Follow problems from discussion to proof and publication">追踪数学问题从讨论、验证到出版的进展</span>
         </span>
-        <span id="observation" hidden>
-          <span class="observation-time"><span data-en="Observed activity">观测记录</span> · <time></time></span>
+        <span id="observation">
+          <span class="observation-time"><span data-en="Activity records">活动记录</span><time></time></span>
           <span class="activity-counts">
-            <span><span data-en="Research">数学研究</span> <b></b></span>
-            <span><span data-en="Verification">形式验证</span> <b></b></span>
-            <span><span data-en="Books">书稿</span> <b></b></span>
+            <span><span data-en="Research">数学研究</span> <b>–</b></span>
+            <span><span data-en="Verification">形式验证</span> <b>–</b></span>
+            <span><span data-en="Books">书稿</span> <b>–</b></span>
           </span>
         </span>
         <span class="visit"><span data-en="Open observatory">进入观测台</span><img src="icons/arrow-up-right.svg" width="17" height="17" alt=""></span>
       </a>
       <div class="directory">
-        <a class="entry platform torus" href="https://www.trureturing.org/" data-keywords="Lean 数学研究 形式化 math atlas">
-          <img class="art" src="images/torus.png" alt="" width="160" height="140">
-          <img class="logo" src="images/trureturing.svg" alt="" width="32" height="32">
-          <span class="copy">
+        <article class="entry platform torus" data-keywords="Lean 形式化 证明 定理 猜想 atlas conjectures">
+          <a class="platform-home" href="https://www.trureturing.org/">
+            <img class="art" src="images/torus.png" alt="" width="160" height="140">
+            <img class="logo" src="images/trureturing.svg" alt="" width="28" height="28">
             <strong>Trureturing</strong>
-            <span data-en="Explore the math atlas and trace the steps of a proof.">浏览数学图谱，查看定理之间的依赖关系。</span>
-          </span>
-          <img src="icons/arrow-up-right.svg" class="arrow" width="17" height="17" alt="">
-        </a>
-        <a class="entry platform sheets" href="https://mathesis-omega-research.apps.chrono-ai.fun/" data-keywords="投稿 审稿 数学研究 review publishing">
-          <img class="art" src="images/sheets.png" alt="" width="160" height="140">
-          <img class="logo" src="images/mathesis-omega-research.apps.chrono-ai.fun.svg" alt="" width="32" height="32">
-          <span class="copy">
+            <img src="icons/arrow-up-right.svg" class="arrow" width="17" height="17" alt="">
+            <span data-en="Trace theorems and their proofs">查定理、证明和依赖关系</span>
+          </a>
+          <div class="shortcuts">
+            <a href="https://www.trureturing.org/atlas" data-en="Math atlas">数学图谱</a>
+            <a href="https://www.trureturing.org/conjectures" data-en="Solved conjectures">已解决猜想</a>
+          </div>
+        </article>
+        <article class="entry platform sheets" data-keywords="投稿 审稿 review publishing">
+          <a class="platform-home" href="https://mathesis-omega-research.apps.chrono-ai.fun/">
+            <img class="art" src="images/sheets.png" alt="" width="160" height="140">
+            <img class="logo" src="images/mathesis-omega-research.apps.chrono-ai.fun.svg" alt="" width="28" height="28">
             <strong>Mathesis</strong>
-            <span data-en="Read and submit papers, short notes and conjectures.">阅读和提交数学论文、短文与猜想。</span>
-          </span>
-          <img src="icons/arrow-up-right.svg" class="arrow" width="17" height="17" alt="">
-        </a>
-        <a class="entry platform lattice" href="https://lean4human.org/" data-keywords="形式化 贡献 知识图谱 数学 物理 formalization">
-          <img class="art" src="images/lattice.png" alt="" width="160" height="140">
-          <img class="logo" src="images/lean4human.org.svg" alt="" width="32" height="32">
-          <span class="copy">
+            <img src="icons/arrow-up-right.svg" class="arrow" width="17" height="17" alt="">
+            <span data-en="Read and publish papers and conjectures">阅读与发表论文、短文和猜想</span>
+          </a>
+          <div class="shortcuts">
+            <a href="https://mathesis-omega-research.apps.chrono-ai.fun/papers" data-en="Papers">论文库</a>
+            <a href="https://mathesis-omega-research.apps.chrono-ai.fun/submit" data-en="Submit a paper">投稿</a>
+          </div>
+        </article>
+        <article class="entry platform lattice" data-keywords="形式化 贡献 知识图谱 物理 formalization 题库 反例 待证">
+          <a class="platform-home" href="https://lean4human.org/">
+            <img class="art" src="images/lattice.png" alt="" width="160" height="140">
+            <img class="logo" src="images/lean4human.org.svg" alt="" width="28" height="28">
             <strong>Lean4Human</strong>
-            <span data-en="Choose an open problem and prove or refute it in Lean.">挑选开放问题，用 Lean 提交证明或反例。</span>
-          </span>
-          <img src="icons/arrow-up-right.svg" class="arrow" width="17" height="17" alt="">
-        </a>
+            <img src="icons/arrow-up-right.svg" class="arrow" width="17" height="17" alt="">
+            <span data-en="Prove or refute open problems in Lean">用 Lean 证明或反驳开放命题</span>
+          </a>
+          <div class="shortcuts">
+            <a href="https://lean4human.org/zh/problems?literatureSolution=unrecorded&amp;tag.form=conjecture&amp;tag.form=open-question&amp;tag.status=unproved" data-en-href="https://lean4human.org/en/problems?literatureSolution=unrecorded&amp;tag.form=conjecture&amp;tag.form=open-question&amp;tag.status=unproved" data-en="Open problems">待证问题</a>
+            <a href="https://lean4human.org/zh/problems?status=proved" data-en-href="https://lean4human.org/en/problems?status=proved" data-en="Proved">已证问题</a>
+          </div>
+        </article>
       </div>
     </section>
     <section id="reading" aria-labelledby="heading-reading">
