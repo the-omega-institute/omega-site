@@ -5,6 +5,7 @@ const categories = document.querySelector(".categories");
 const tabs = [...categories.querySelectorAll("button")];
 const sections = [...document.querySelectorAll("#directory section")];
 const empty = document.querySelector("#empty");
+const news = document.querySelector(".latest");
 const statusLine = document.querySelector('[role="status"]');
 const entries = [...document.querySelectorAll(".entry")].map(link => {
   const section = link.closest("section");
@@ -51,6 +52,7 @@ function readFilters() {
 }
 
 function filter() {
+  news.hidden = group !== "all" || query.value.trim() !== "";
   const terms = query.value.toLowerCase().trim().split(/\s+/);
   let count = 0;
   for (const { link, section, text } of entries) {

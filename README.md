@@ -12,7 +12,7 @@ The banner uses [Live’s mark](https://live.trureturing.org/assets/mark.svg) an
 
 Add a dated article to `docs/news/index.html` with a stable ID, type, bilingual title and summary, credits and a primary source. Keep the newest items first. Use the first submission date for arXiv preprints and the Singapore publication date for releases. The site name does not assign an affiliation to the authors.
 
-Update the three highlights in `docs/index.html` to match the latest stories. Use the same ID in each link, check the destination and both language versions, and keep the image decorative. News is edited manually. Live activity counts are independent of the news archive.
+Update the three dated headlines below the platforms in `docs/index.html`. Use the same ID in each link and check the destination and both language versions. News is edited manually. Live activity counts are independent of the news archive.
 
 ## Updating links
 
