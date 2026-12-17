@@ -4,30 +4,61 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-en="Omega · Open mathematics">Omega · 开放数学研究</title>
-  <meta name="description" content="Omega 数学研究、在线书库和形式化证明项目导航。Explore Omega’s mathematics platforms, books and proof tools.">
+  <title data-en="Omega Institute | Mathematics and formal proofs">Omega Institute | 数学研究与形式化证明</title>
+  <meta name="description" content="Omega Institute 研究动态、数学研究平台、书籍与形式化证明。Mathematics, quantum information and formal proofs at Omega Institute.">
   <link rel="icon" href="./images/omega.svg">
   <link rel="stylesheet" href="./styles/home.css">
   <link rel="stylesheet" href="./site-theme.css">
+  <script src="./language.js" defer></script>
   <script src="./directory.js" defer></script>
   <script src="./observatory.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main" data-en="Skip to directory">跳到导航</a>
+  <a class="skip-link" href="#directory" data-en="Skip to directory">跳到导航</a>
   <header class="masthead">
     <div class="wrap">
       <a class="brand" href="./index.html" aria-current="page">
-        <img src="images/omega.svg" width="34" height="34" alt="">Omega
+        <img src="./images/omega.svg" width="34" height="34" alt="">Omega Institute
       </a>
-      <nav aria-label="Omega">
-        <a id="language" href="?lang=en" lang="en" hidden><img src="icons/languages.svg" alt="" width="18" height="18"><span>English</span></a>
-        <a href="https://github.com/the-omega-institute" title="GitHub"><img src="icons/github.svg" alt="" width="18" height="18">GitHub</a>
+      <nav aria-label="Omega Institute">
+        <a href="./news/index.html" data-en="News">新闻动态</a>
+        <a href="./index.html#directory" data-en="Research platforms">研究平台</a>
+        <a href="./index.html?group=contribute#directory" data-en="Contribute">参与研究</a>
       </nav>
+      <div class="utilities">
+        <a id="language" href="?lang=en" lang="en" hidden><img src="./icons/languages.svg" alt="" width="18" height="18"><span>English</span></a>
+        <a href="https://github.com/the-omega-institute" title="GitHub" aria-label="GitHub"><img src="./icons/github.svg" alt="" width="19" height="19"></a>
+      </div>
     </div>
   </header>
   <main id="main" tabindex="-1" class="wrap">
+    <section class="latest" aria-labelledby="latest-title">
+      <p class="mission" data-en="We study discrete mathematics and quantum information, working with AI to explore conjectures and using Lean to check proofs.">我们研究离散数学与量子信息，借助 AI 探索猜想，用 Lean 核验证明。</p>
+      <div class="news-heading">
+        <h1 id="latest-title" data-en="Latest news">最新动态</h1>
+        <a href="./news/index.html"><span data-en="All news">全部动态</span><img src="icons/arrow-right.svg" alt="" width="18" height="18"></a>
+      </div>
+      <div class="highlights">
+        <a href="./news/index.html#lyndon">
+          <img src="images/lyndon.webp" alt="" width="800" height="280">
+          <span class="byline"><span data-en="Preprint">预印本</span><time datetime="2026-12-15" data-en="Dec 15, 2026">2026.12.15</time></span>
+          <h2 data-en="When do Christoffel words stop minimizing Lyndon factors?">Christoffel 词何时不再使 Lyndon 因子数最少？</h2>
+        </a>
+        <a href="./news/index.html#skills">
+          <img src="images/skills.webp" alt="" width="800" height="280">
+          <span class="byline"><span data-en="Software">工具更新</span><time datetime="2026-12-15" data-en="Dec 15, 2026">2026.12.15</time></span>
+          <h2 data-en="Lean4Human updates identity checks for research agents">Lean4Human 更新智能体身份核验</h2>
+        </a>
+        <a href="./news/index.html#brackets">
+          <img src="images/brackets.webp" alt="" width="800" height="280">
+          <span class="byline"><span data-en="Preprint">预印本</span><time datetime="2026-12-06" data-en="Dec 6, 2026">2026.12.06</time></span>
+          <h2 data-en="Two ordered formulas for higher antibrackets">高阶反括号的两种有序公式</h2>
+        </a>
+      </div>
+    </section>
+    <div id="directory">
     <div class="toolbar">
-      <h1 data-en="Open mathematics">开放数学研究</h1>
+      <h2 data-en="Research platforms & resources">研究平台与资源</h2>
       <search hidden>
         <img src="icons/search.svg" width="18" height="18" alt="">
         <input type="search" id="query" placeholder="搜索站点、工具或主题" aria-label="搜索站点、工具或主题" autocomplete="off" spellcheck="false">
@@ -276,9 +307,10 @@
         </a>
       </div>
     </section>
+    </div>
   </main>
   <footer class="wrap site-footer">
-    <span>© Omega</span>
+    <span>Omega Institute</span>
     <a href="https://github.com/the-omega-institute/omega-site" data-en="Site source">网站源码</a>
   </footer>
 </body>
