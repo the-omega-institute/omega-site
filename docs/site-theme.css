@@ -80,20 +80,38 @@ h2 { font-size: 1.25rem; font-weight: 670; margin-bottom: .4rem; }
   padding: 1.15rem 1.45rem;
   gap: 1.6rem;
   margin-bottom: 1rem;
-  background: #102e38;
+  background: #071627;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: inset 0 0 0 1px #67e8f944;
   color: #fff;
   border: 0;
   border-radius: 8px;
 }
-.observatory:hover { background: #173e47; color: #fff; }
+.observatory::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("images/observatory.webp") 44% 50% / 47% auto no-repeat;
+  mask-image: linear-gradient(to right, transparent 22%, black 34% 52%, transparent 61%);
+}
+:lang(en).observatory::before {
+  background-position: 39% 50%;
+  mask-image: linear-gradient(to right, transparent 33%, black 40% 46%, transparent 54%);
+}
+:lang(en) .live-intro { width: 32%; }
+.observatory:hover { box-shadow: inset 0 0 0 1px #67e8f9; color: #fff; }
 .live-intro, #observation { display: grid; gap: .3rem; }
 .live-intro { margin-right: auto; }
 .live-intro strong, .activity-counts, .visit { display: flex; align-items: center; gap: .55rem; }
 .live-intro strong { font: 670 1.3rem var(--font-heading); }
-.live-intro img, .visit img { filter: brightness(0) saturate(100%) invert(89%) sepia(32%) saturate(650%) hue-rotate(103deg); }
+.visit img { filter: brightness(0) saturate(100%) invert(89%) sepia(32%) saturate(650%) hue-rotate(103deg); }
 .live-intro > span, .observation-time { font-size: .875rem; color: #c4d9dd; }
 .activity-counts { font-size: .875rem; gap: 1.3rem; font-variant-numeric: tabular-nums; }
-.activity-counts b { display: inline-block; min-width: 3.1ch; color: #90e9d0; margin-left: .1rem; }
+.activity-counts b { display: inline-block; min-width: 3.1ch; color: #5eead4; margin-left: .1rem; }
+.activity-counts > span:nth-child(2) b { color: #67e8f9; }
+.activity-counts > span:last-child b { color: #c1cbff; }
 .observation-time time:not(:empty)::before { content: " · "; }
 .observation-time time { font-variant-numeric: tabular-nums; }
 .visit { font-weight: 570; color: #a7f5e0; font-size: .94rem; }
@@ -140,10 +158,6 @@ h2 { font-size: 1.25rem; font-weight: 670; margin-bottom: .4rem; }
   margin-block: .9rem .4rem;
 }
 .gallery:not(:has(.lab:not([hidden]))) { display: none; }
-.gallery:not(.expanded) :is(canvas, .parameter) { display: none; }
-.gallery:not(.expanded) { margin: 0; }
-.gallery:not(.expanded) .lab { padding: .45rem 0; }
-.gallery:not(.expanded) strong { font-size: 1rem; }
 .lab { display: block; padding: 0 0 .45rem; }
 .lab a {
   display: grid;
@@ -153,7 +167,16 @@ h2 { font-size: 1.25rem; font-weight: 670; margin-bottom: .4rem; }
   min-height: 2.75rem;
 }
 .lab strong { font-size: 1.04rem; font-weight: 630; }
-.lab canvas { display: block; width: 100%; height: auto; grid-column: 1/-1; border-radius: 8px; }
+.lab canvas, .gallery.loading .lab a:has(canvas[hidden])::before {
+  display: block;
+  width: 100%;
+  aspect-ratio: 12 / 5;
+  height: auto;
+  grid-column: 1/-1;
+  border-radius: 8px;
+}
+.gallery.loading .lab a:has(canvas[hidden])::before { content: ""; background: var(--line); }
+.gallery.loading .lab:has(.parameter[hidden]) { padding-bottom: 3.2rem; }
 .lab a:hover .arrow { opacity: 1; }
 .parameter {
   display: flex;
@@ -168,7 +191,18 @@ h2 { font-size: 1.25rem; font-weight: 670; margin-bottom: .4rem; }
 .parameter input { cursor: pointer; min-width: 0; margin: 0; flex: 1; height: 2.75rem; accent-color: #265ad3; }
 #orbit-value { accent-color: #087962; }
 #roots-value { accent-color: #b85020; }
+@media (max-width: 70rem) {
+  .observatory::before { background-size: 38% auto; opacity: .82; }
+  .live-intro { max-width: 30%; }
+  :lang(en).observatory::before {
+    background-position: 32% 50%;
+    mask-image: linear-gradient(to right, transparent 27%, black 34%, transparent 40%);
+  }
+  :lang(en) .live-intro { width: 26%; }
+}
 @media (max-width: 58rem) {
+  .live-intro, :lang(en) .live-intro { max-width: none; width: auto; }
+  .observatory::before, :lang(en).observatory::before { background-position: right -4rem center; background-size: 62% auto; opacity: .4; mask-image: none; }
   .observatory { display: grid; grid-template-columns: 1fr auto; gap: .8rem; }
   .visit { grid-column: 2; grid-row: 1; }
   #observation { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
@@ -180,6 +214,7 @@ h2 { font-size: 1.25rem; font-weight: 670; margin-bottom: .4rem; }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 40rem) {
+  .observatory::before, :lang(en).observatory::before { background-position: right -9rem center; background-size: 30rem auto; opacity: .28; }
   .observatory { padding: 1rem; grid-template-columns: minmax(0, 1fr) auto; gap: .7rem 0; }
   .live-intro { display: contents; }
   .live-intro > span { grid-column: 1 / -1; line-height: 1.5; }
@@ -187,7 +222,6 @@ h2 { font-size: 1.25rem; font-weight: 670; margin-bottom: .4rem; }
   .visit { font-size: .8rem; gap: .2rem; }
   .activity-counts { font-size: .8rem; gap: .4rem .95rem; flex-wrap: wrap; }
   .observation-time { font-size: .77rem; }
-  .gallery:not(.expanded) { gap: 0; }
   .gallery { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
 }
 @media (max-width: 24rem) {
