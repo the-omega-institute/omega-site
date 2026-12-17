@@ -4,7 +4,9 @@
 
 The site links to public research platforms, books, experiments and tools. GitHub Pages serves `/docs` on `main`. Open [docs/index.html](docs/index.html) directly to preview it. No build or external scripts are required.
 
-Trureturing Live displays the published `observed_activities` counters for research, verification and books from its [public snapshot](https://raw.githubusercontent.com/the-omega-institute/trureturing-live/live-data/live.json). The time is local to the viewer. The link works without data. Incomplete counters, errors and snapshots ten minutes old or older are omitted. The three experiments load when the visitor selects Explore or searches for a matching entry.
+Trureturing Live displays the published `observed_activities` counters for research, verification and books from its [public snapshot](https://raw.githubusercontent.com/the-omega-institute/trureturing-live/live-data/live.json). The time is local to the viewer. The link works without data. Incomplete counters, errors and snapshots ten minutes old or older are omitted. The three experiments load as the gallery approaches the viewport, including on the main directory.
+
+The banner uses [Live’s mark](https://live.trureturing.org/assets/mark.svg) and a static illustration drawn from its [nebula sample](https://live.trureturing.org/data/truth-nebula.v1.json) at source commit `09712c325547694ba9a520432c2f9d701ee3af23`. The illustration superimposes clusters and adds orbital guides. Only the activity numbers and time update.
 
 ## Updating links
 

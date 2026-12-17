@@ -38,7 +38,24 @@ if (english) {
   categories.setAttribute("aria-label", "Category");
 }
 let group;
-let loadedExperiments = false;
+const gallery = document.querySelector(".gallery");
+gallery.classList.add("loading");
+function loadExperiments() {
+  const script = document.createElement("script");
+  script.src = "./experiments.js";
+  script.onload = script.onerror = () => gallery.classList.remove("loading");
+  document.head.append(script);
+}
+if ("IntersectionObserver" in window) {
+  const nearGallery = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    nearGallery.disconnect();
+    loadExperiments();
+  }, { rootMargin: "400px 0px" });
+  nearGallery.observe(gallery);
+} else {
+  loadExperiments();
+}
 
 function readFilters() {
   const url = new URL(location.href);
@@ -57,15 +74,6 @@ function filter() {
     if (!link.hidden) count++;
   }
   for (const section of sections) section.hidden = !section.querySelector(".entry:not([hidden])");
-  const preview = group === "explore" || query.value.trim() !== "";
-  const gallery = document.querySelector(".gallery");
-  gallery.classList.toggle("expanded", preview);
-  if (preview && !loadedExperiments && gallery.querySelector(".lab:not([hidden])")) {
-    const script = document.createElement("script");
-    script.src = "./experiments.js";
-    document.head.append(script);
-    loadedExperiments = true;
-  }
   for (const tab of tabs) tab.setAttribute("aria-pressed", tab.dataset.group === group);
   clear.hidden = !query.value;
   empty.hidden = count > 0;
